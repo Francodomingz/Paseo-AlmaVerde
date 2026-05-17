@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paseo Alma Verde — Restaurante Premium</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            night:    '#0a0a0c',
+            charcoal: '#111115',
+            panel:    '#16161c',
+            border:   '#1e1e28',
+            emerald:  '#10b981',
+            'em-d':   '#059669',
+            'em-l':   '#34d399',
+            'em-xl':  '#d1fae5',
+            fog:      '#e2e8f0',
+            mist:     '#94a3b8',
+          },
+          fontFamily: {
+            serif: ['Cormorant Garamond','Georgia','serif'],
+            sans:  ['Montserrat','sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Montserrat', sans-serif; background: #0a0a0c; color: #e2e8f0; overflow-x: hidden; }
+
+    /* ── GRAIN ── */
+    .grain::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+    }
+
+    /* ── REVEAL ── */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .75s ease, transform .75s ease; }
+    .reveal.on { opacity: 1; transform: none; }
+    .d1{transition-delay:.08s} .d2{transition-delay:.17s}
+    .d3{transition-delay:.26s} .d4{transition-delay:.35s}
+
+    /* ── NAV LINK ── */
+    .nav-a {
+      font-size: .65rem; letter-spacing: .22em; text-transform: uppercase;
+      font-weight: 500; color: rgba(226,232,240,.55); position: relative;
+      padding-bottom: 2px; transition: color .3s;
+    }
+    .nav-a::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 100%;
+      height: 1px; background: #10b981; transition: right .3s;
+    }
+    .nav-a:hover { color: #10b981; }
+    .nav-a:hover::after { right: 0; }
+
+    /* ── MOBILE NAV ── */
+    #mob-menu { max-height: 0; opacity: 0; overflow: hidden; transition: max-height .4s ease, opacity .4s ease; }
+    #mob-menu.open { max-height: 420px; opacity: 1; }
+
+    /* ── HERO BG ── */
+    .hero-bg {
+      background: radial-gradient(ellipse 80% 60% at 70% 40%, rgba(16,185,129,.07) 0%, transparent 70%),
+                  radial-gradient(ellipse 60% 80% at 20% 80%, rgba(16,185,129,.05) 0%, transparent 60%);
+    }
+
+    /* ── BUTTONS ── */
+    .btn-em {
+      background: #10b981; color: #0a0a0c;
+      font-size: .68rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 700;
+      transition: background .3s, transform .2s, box-shadow .3s;
+    }
+    .btn-em:hover { background: #059669; transform: translateY(-2px); box-shadow: 0 10px 32px rgba(16,185,129,.4); }
+
+    .btn-outline-em {
+      border: 1px solid rgba(16,185,129,.45); color: #10b981;
+      font-size: .68rem; letter-spacing: .2em; text-transform: uppercase; font-weight: 600;
+      transition: border-color .3s, background .3s, color .3s, transform .2s;
+    }
+    .btn-outline-em:hover { border-color: #10b981; background: #10b981; color: #0a0a0c; transform: translateY(-2px); }
+
+    /* ── MENU CARD ── */
+    .menu-card {
+      background: #16161c;
+      border: 1px solid #1e1e28;
+      transition: transform .4s cubic-bezier(.25,.46,.45,.94), box-shadow .4s, border-color .4s;
+      overflow: hidden;
+    }
+    .menu-card:hover {
+      transform: translateY(-8px) scale(1.015);
+      box-shadow: 0 24px 60px rgba(0,0,0,.5), 0 0 0 1px rgba(16,185,129,.2);
+      border-color: rgba(16,185,129,.2);
+    }
+    .menu-card img { transition: transform .7s ease; }
+    .menu-card:hover img { transform: scale(1.08); }
+
+    /* ── STAG ── */
+    .stag {
+      display: inline-flex; align-items: center; gap: .7rem;
+      font-size: .58rem; letter-spacing: .38em; text-transform: uppercase; font-weight: 600;
+    }
+    .stag::before { content: ''; display: block; width: 2rem; height: 1px; background: currentColor; }
+
+    /* ── NEON GLOW ── */
+    .glow { text-shadow: 0 0 40px rgba(16,185,129,.25), 0 0 80px rgba(16,185,129,.1); }
+    .btn-glow:hover { box-shadow: 0 0 30px rgba(16,185,129,.4), 0 10px 32px rgba(16,185,129,.3); }
+
+    /* ── FORM INPUT ── */
+    .fi {
+      background: rgba(255,255,255,.04); border: 1px solid #1e1e28; color: #e2e8f0;
+      font-size: .8rem; font-family: 'Montserrat', sans-serif; outline: none;
+      transition: border-color .3s, box-shadow .3s;
+    }
+    .fi::placeholder { color: rgba(148,163,184,.45); }
+    .fi:focus { border-color: #10b981; box-shadow: 0 0 0 3px rgba(16,185,129,.1); }
+
+    /* ── DIVIDER LINE ── */
+    .em-line { background: linear-gradient(to right, transparent, #10b981, transparent); height: 1px; }
+
+    /* ── PARALLAX HINT ── */
+    .hero-img { transition: transform 12s ease; }
+
+    /* ── VERTICAL TEXT ── */
+    .v-text { writing-mode: vertical-rl; text-orientation: mixed; transform: rotate(180deg); }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: #0a0a0c; }
+    ::-webkit-scrollbar-thumb { background: #10b981; border-radius: 2px; }
+  </style>
+</head>
+<body class="bg-night">
+
+<!-- ═══════════════════════ NAVBAR ═══════════════════════ -->
+<header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+  <div id="nav-bg" class="transition-all duration-500">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 flex items-center justify-between h-16 sm:h-[4.5rem]">
+
+      <!-- Logo -->
+      <a href="#" class="flex flex-col leading-tight select-none">
+        <span class="font-serif text-xl sm:text-2xl font-semibold text-white tracking-wide leading-none">Paseo</span>
+        <span class="font-serif text-xl sm:text-2xl font-light text-emerald italic tracking-widest leading-none">Alma Verde</span>
+      </a>
+
+      <!-- Desktop nav -->
+      <nav class="hidden md:flex items-center gap-8">
+        <a href="#esencia"  class="nav-a">Nuestra Esencia</a>
+        <a href="#carta"    class="nav-a">La Carta</a>
+        <a href="#reservas" class="nav-a">Reservas</a>
+        <a href="#contacto" class="nav-a">Contacto</a>
+      </nav>
+
+      <!-- CTA + Burger -->
+      <div class="flex items-center gap-3">
+        <a href="#reservas"
+           class="btn-em btn-glow hidden sm:inline-flex items-center gap-2 px-5 py-2.5">
+          <i class="fa-regular fa-calendar text-xs"></i>
+          Reservar Mesa
+        </a>
+        <button id="burger" aria-label="Menú" class="md:hidden flex flex-col gap-[5px] p-2 group">
+          <span class="block w-6 h-[1.5px] bg-fog transition-all duration-300 group-[.open]:rotate-45 group-[.open]:translate-y-2"></span>
+          <span class="block w-4 h-[1.5px] bg-emerald transition-all duration-300 group-[.open]:opacity-0"></span>
+          <span class="block w-6 h-[1.5px] bg-fog transition-all duration-300 group-[.open]:-rotate-45 group-[.open]:-translate-y-2"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="mob-menu" class="md:hidden border-t border-white/5 px-5 bg-charcoal/95 backdrop-blur-xl">
+      <nav class="flex flex-col gap-4 py-6">
+        <a href="#esencia"  class="nav-a py-1 text-sm">Nuestra Esencia</a>
+        <a href="#carta"    class="nav-a py-1 text-sm">La Carta</a>
+        <a href="#reservas" class="nav-a py-1 text-sm">Reservas</a>
+        <a href="#contacto" class="nav-a py-1 text-sm">Contacto</a>
+        <a href="#reservas" class="btn-em inline-flex justify-center items-center gap-2 px-5 py-3.5 mt-2">
+          <i class="fa-regular fa-calendar text-sm"></i>
+          Reservar Mesa
+        </a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+
+<!-- ═══════════════════════ HERO ═══════════════════════ -->
+<section class="relative min-h-screen flex flex-col justify-center overflow-hidden hero-bg grain">
+
+  <!-- BG photo -->
+  <img
+    src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=1800&q=85&auto=format&fit=crop"
+    alt="Paseo Alma Verde — restaurante nocturno premium"
+    class="hero-img absolute inset-0 w-full h-full object-cover object-center opacity-35"
+    loading="eager"
+  />
+  <!-- Dark gradient overlay -->
+  <div class="absolute inset-0 bg-gradient-to-r from-night via-night/80 to-night/30"></div>
+  <div class="absolute inset-0 bg-gradient-to-t from-night via-transparent to-night/40"></div>
+
+  <!-- Decorative vertical line -->
+  <div class="absolute left-8 top-1/2 -translate-y-1/2 hidden xl:flex flex-col items-center gap-4 z-10">
+    <div class="w-px h-24 bg-gradient-to-b from-transparent to-emerald/50"></div>
+    <span class="v-text text-[.55rem] tracking-[.4em] uppercase text-emerald/50 font-semibold">Alta Cocina</span>
+    <div class="w-px h-24 bg-gradient-to-b from-emerald/50 to-transparent"></div>
+  </div>
+
+  <!-- Decorative corner glow -->
+  <div class="absolute top-0 right-0 w-96 h-96 bg-emerald/5 blur-[120px] pointer-events-none"></div>
+  <div class="absolute bottom-0 left-1/3 w-64 h-64 bg-emerald/4 blur-[100px] pointer-events-none"></div>
+
+  <!-- Content -->
+  <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 pt-24 pb-20 w-full">
+    <div class="max-w-2xl">
+
+      <div class="stag text-emerald mb-8">Restaurante Premium</div>
+
+      <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-light leading-[1.0] text-white mb-6 glow">
+        Sabores<br/>
+        <em class="text-emerald font-medium not-italic">auténticos</em><br/>
+        en un entorno<br/>
+        <em class="font-light italic">único</em>
+      </h1>
+
+      <p class="text-fog/60 text-sm sm:text-base leading-relaxed max-w-lg mb-10 font-light tracking-wide">
+        Una propuesta culinaria que nace de la fusión entre la frescura de la naturaleza y la sofisticación de la alta cocina. Un espacio pensado para los paladares más exigentes.
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-4 mb-16">
+        <a href="#carta"
+           class="btn-em btn-glow inline-flex justify-center items-center gap-2.5 px-9 py-4">
+          <i class="fa-solid fa-book-open text-sm"></i>
+          Ver Menú / Hacer Reserva
+        </a>
+        <a href="#esencia"
+           class="btn-outline-em inline-flex justify-center items-center gap-2 px-9 py-4">
+          Nuestra Historia
+          <i class="fa-solid fa-arrow-right text-xs"></i>
+        </a>
+      </div>
+
+      <!-- Mini highlights -->
+      <div class="flex flex-wrap gap-5 pt-6 border-t border-white/8">
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-leaf text-emerald text-xs"></i>
+          <span class="text-fog/50 text-xs font-medium tracking-wide">Ingredientes de temporada</span>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-fire text-emerald text-xs"></i>
+          <span class="text-fog/50 text-xs font-medium tracking-wide">Cocina de autor</span>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-martini-glass text-emerald text-xs"></i>
+          <span class="text-fog/50 text-xs font-medium tracking-wide">Coctelería vanguardista</span>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-star text-emerald text-xs"></i>
+          <span class="text-fog/50 text-xs font-medium tracking-wide">Experiencia premium</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll hint -->
+  <div class="absolute bottom-8 right-8 hidden sm:flex flex-col items-center gap-2 text-emerald/30">
+    <span class="text-[.5rem] tracking-[.4em] uppercase">Scroll</span>
+    <div class="w-px h-12 bg-gradient-to-b from-emerald/40 to-transparent animate-pulse"></div>
+  </div>
+
+</section>
+
+
+<!-- ═══════════════════════ EMERALD DIVIDER ═══════════════════════ -->
+<div class="em-line"></div>
+
+
+<!-- ═══════════════════════ NUESTRA ESENCIA ═══════════════════════ -->
+<section id="esencia" class="py-28 sm:py-36 bg-charcoal relative overflow-hidden">
+
+  <!-- BG grid decoration -->
+  <div class="absolute inset-0 opacity-[0.025]" style="background-image:linear-gradient(rgba(16,185,129,1) 1px,transparent 1px),linear-gradient(90deg,rgba(16,185,129,1) 1px,transparent 1px);background-size:80px 80px;"></div>
+
+  <!-- Glow blob -->
+  <div class="absolute top-1/2 right-0 w-96 h-96 bg-emerald/6 blur-[130px] pointer-events-none translate-y-[-50%]"></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+
+      <!-- Images mosaic -->
+      <div class="reveal d1 grid grid-cols-2 gap-3">
+        <div class="row-span-2 overflow-hidden relative" style="border-radius:2px;">
+          <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=700&q=80&auto=format&fit=crop"
+            alt="Plato de autor" loading="lazy"
+            class="w-full h-full object-cover transition-transform duration-700 hover:scale-105" style="min-height:300px;" />
+          <div class="absolute inset-0 bg-gradient-to-t from-night/40 to-transparent"></div>
+        </div>
+        <div class="overflow-hidden relative" style="border-radius:2px;">
+          <img src="https://images.unsplash.com/photo-1428515491444-6b9a4ee0943c?w=500&q=80&auto=format&fit=crop"
+            alt="Ambiente del restaurante" loading="lazy"
+            class="w-full h-full object-cover transition-transform duration-700 hover:scale-105" style="min-height:143px;" />
+        </div>
+        <div class="overflow-hidden relative" style="border-radius:2px;">
+          <img src="https://images.unsplash.com/photo-1498579809087-ef1e558fd1da?w=500&q=80&auto=format&fit=crop"
+            alt="Coctelería" loading="lazy"
+            class="w-full h-full object-cover transition-transform duration-700 hover:scale-105" style="min-height:143px;" />
+        </div>
+      </div>
+
+      <!-- Text -->
+      <div class="reveal d2">
+        <div class="stag text-emerald mb-6">Nuestra Esencia</div>
+        <h2 class="font-serif text-4xl sm:text-5xl md:text-6xl font-light text-white leading-tight mb-8">
+          Donde la naturaleza<br/>
+          <em class="text-emerald font-medium">inspira</em> cada plato
+        </h2>
+        <p class="text-fog/55 text-sm leading-relaxed mb-6 font-light">
+          Paseo Alma Verde nació de una convicción: la mejor gastronomía surge del respeto por los ingredientes y la conexión con el entorno natural. Nuestro concepto fusiona la frescura de un jardín vertical vivo, la sofisticación de una ambientación de vanguardia y una propuesta culinaria diseñada para sorprender en cada visita.
+        </p>
+        <p class="text-fog/55 text-sm leading-relaxed mb-10 font-light">
+          Cada rincón del restaurante fue diseñado para crear una experiencia sensorial completa: desde la iluminación cálida y los materiales nobles, hasta los aromas y sabores de nuestra cocina de autor con productos de temporada seleccionados de productores locales.
+        </p>
+
+        <!-- Stats row -->
+        <div class="grid grid-cols-3 gap-6 pt-8 border-t border-white/6">
+          <div>
+            <div class="font-serif text-3xl text-emerald font-semibold mb-1">8+</div>
+            <div class="text-fog/40 text-[.62rem] tracking-[.18em] uppercase">Años de historia</div>
+          </div>
+          <div>
+            <div class="font-serif text-3xl text-emerald font-semibold mb-1">4.8★</div>
+            <div class="text-fog/40 text-[.62rem] tracking-[.18em] uppercase">Calificación</div>
+          </div>
+          <div>
+            <div class="font-serif text-3xl text-emerald font-semibold mb-1">+60</div>
+            <div class="text-fog/40 text-[.62rem] tracking-[.18em] uppercase">Platos únicos</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════ CARTA / GRID ═══════════════════════ -->
+<section id="carta" class="py-28 sm:py-36 bg-night relative overflow-hidden">
+
+  <!-- Large watermark -->
+  <div class="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden">
+    <span class="font-serif text-[22vw] font-bold text-white/[0.018] leading-none tracking-tight whitespace-nowrap">CARTA</span>
+  </div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
+
+    <div class="text-center mb-16 reveal">
+      <div class="stag text-emerald justify-center mb-6">La Carta</div>
+      <h2 class="font-serif text-4xl sm:text-5xl md:text-6xl font-light text-white leading-tight">
+        Una propuesta culinaria<br/>
+        <em class="text-emerald font-medium">sin límites</em>
+      </h2>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+      <!-- Card 1 — Entradas -->
+      <div class="menu-card reveal d1 flex flex-col group cursor-default">
+        <div class="relative overflow-hidden" style="height:220px;">
+          <img src="https://images.unsplash.com/photo-1541014741259-de529411b96a?w=600&q=80&auto=format&fit=crop"
+            alt="Entradas Gourmet" loading="lazy"
+            class="w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-panel via-panel/20 to-transparent"></div>
+          <div class="absolute top-4 left-4">
+            <span class="bg-emerald/15 border border-emerald/25 backdrop-blur-sm text-emerald text-[.5rem] tracking-[.25em] uppercase font-semibold px-3 py-1.5">Entrada</span>
+          </div>
+          <div class="absolute bottom-4 left-4">
+            <i class="fa-solid fa-seedling text-emerald text-xl"></i>
+          </div>
+        </div>
+        <div class="p-6 flex flex-col flex-1">
+          <h3 class="font-serif text-xl font-semibold text-white mb-2.5 leading-tight">Entradas <em class="font-light italic text-emerald">Gourmet</em></h3>
+          <p class="text-fog/45 text-xs leading-relaxed font-light flex-1 mb-5">
+            Selección de entradas frescas y creativas con ingredientes de temporada. Tartares, ceviches de autor y carpaccios elaborados con técnicas de vanguardia.
+          </p>
+          <div class="flex items-center justify-between pt-4 border-t border-white/5">
+            <span class="font-serif text-lg text-white font-light italic">desde $3.800</span>
+            <span class="text-emerald/60 text-[.55rem] tracking-[.2em] uppercase font-semibold">Ver más →</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 — Platos de Autor -->
+      <div class="menu-card reveal d2 flex flex-col group cursor-default">
+        <div class="relative overflow-hidden" style="height:220px;">
+          <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?w=600&q=80&auto=format&fit=crop"
+            alt="Platos de Autor" loading="lazy"
+            class="w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-panel via-panel/20 to-transparent"></div>
+          <div class="absolute top-4 left-4">
+            <span class="bg-emerald/15 border border-emerald/25 backdrop-blur-sm text-emerald text-[.5rem] tracking-[.25em] uppercase font-semibold px-3 py-1.5">Principal</span>
+          </div>
+          <div class="absolute bottom-4 left-4">
+            <i class="fa-solid fa-fire-flame-curved text-emerald text-xl"></i>
+          </div>
+        </div>
+        <div class="p-6 flex flex-col flex-1">
+          <h3 class="font-serif text-xl font-semibold text-white mb-2.5 leading-tight">Platos de <em class="font-light italic text-emerald">Autor</em></h3>
+          <p class="text-fog/45 text-xs leading-relaxed font-light flex-1 mb-5">
+            Cortes premium, pastas artesanales y elaboraciones de cocina contemporánea. Cada plato es una obra pensada para despertar todos los sentidos y dejar una huella imborrable.
+          </p>
+          <div class="flex items-center justify-between pt-4 border-t border-white/5">
+            <span class="font-serif text-lg text-white font-light italic">desde $7.200</span>
+            <span class="text-emerald/60 text-[.55rem] tracking-[.2em] uppercase font-semibold">Ver más →</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 — Coctelería -->
+      <div class="menu-card reveal d3 flex flex-col group cursor-default">
+        <div class="relative overflow-hidden" style="height:220px;">
+          <img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?w=600&q=80&auto=format&fit=crop"
+            alt="Coctelería" loading="lazy"
+            class="w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-panel via-panel/20 to-transparent"></div>
+          <div class="absolute top-4 left-4">
+            <span class="bg-emerald/15 border border-emerald/25 backdrop-blur-sm text-emerald text-[.5rem] tracking-[.25em] uppercase font-semibold px-3 py-1.5">Cocteles</span>
+          </div>
+          <div class="absolute bottom-4 left-4">
+            <i class="fa-solid fa-martini-glass text-emerald text-xl"></i>
+          </div>
+        </div>
+        <div class="p-6 flex flex-col flex-1">
+          <h3 class="font-serif text-xl font-semibold text-white mb-2.5 leading-tight">Coctelería de <em class="font-light italic text-emerald">Vanguardia</em></h3>
+          <p class="text-fog/45 text-xs leading-relaxed font-light flex-1 mb-5">
+            Creaciones únicas elaboradas con destilados premium, macerados propios y botánicos frescos. Nuestros bartenders reimaginan los clásicos con técnica y personalidad propia.
+          </p>
+          <div class="flex items-center justify-between pt-4 border-t border-white/5">
+            <span class="font-serif text-lg text-white font-light italic">desde $2.400</span>
+            <span class="text-emerald/60 text-[.55rem] tracking-[.2em] uppercase font-semibold">Ver más →</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4 — Cafetería & Postres -->
+      <div class="menu-card reveal d4 flex flex-col group cursor-default">
+        <div class="relative overflow-hidden" style="height:220px;">
+          <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600&q=80&auto=format&fit=crop"
+            alt="Postres" loading="lazy"
+            class="w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-panel via-panel/20 to-transparent"></div>
+          <div class="absolute top-4 left-4">
+            <span class="bg-emerald/15 border border-emerald/25 backdrop-blur-sm text-emerald text-[.5rem] tracking-[.25em] uppercase font-semibold px-3 py-1.5">Dulces</span>
+          </div>
+          <div class="absolute bottom-4 left-4">
+            <i class="fa-solid fa-mug-hot text-emerald text-xl"></i>
+          </div>
+        </div>
+        <div class="p-6 flex flex-col flex-1">
+          <h3 class="font-serif text-xl font-semibold text-white mb-2.5 leading-tight">Cafetería & <em class="font-light italic text-emerald">Postres</em></h3>
+          <p class="text-fog/45 text-xs leading-relaxed font-light flex-1 mb-5">
+            El cierre perfecto para cada experiencia. Café de especialidad, blends únicos y una selección de postres artesanales que fusionan tradición y técnica pastelera contemporánea.
+          </p>
+          <div class="flex items-center justify-between pt-4 border-t border-white/5">
+            <span class="font-serif text-lg text-white font-light italic">desde $1.800</span>
+            <span class="text-emerald/60 text-[.55rem] tracking-[.2em] uppercase font-semibold">Ver más →</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="text-center mt-12 reveal">
+      <a href="https://wa.me/5491100000000?text=Hola%20Paseo%20Alma%20Verde!%20Quisiera%20ver%20la%20carta%20completa." target="_blank"
+         class="btn-outline-em inline-flex items-center gap-2.5 px-9 py-4">
+        Ver Carta Completa
+        <i class="fa-solid fa-arrow-right text-xs"></i>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════ QUOTE / AMBIENTE ═══════════════════════ -->
+<div class="relative py-20 overflow-hidden">
+  <img src="https://images.unsplash.com/photo-1559329007-40df8a9345d8?w=1600&q=80&auto=format&fit=crop"
+    alt="Ambiente Paseo Alma Verde" loading="lazy"
+    class="absolute inset-0 w-full h-full object-cover opacity-20" />
+  <div class="absolute inset-0 bg-gradient-to-br from-night via-night/90 to-charcoal/80"></div>
+  <div class="relative z-10 max-w-3xl mx-auto px-5 sm:px-8 text-center reveal">
+    <div class="text-emerald/30 font-serif text-[8rem] leading-none absolute -top-8 left-1/2 -translate-x-1/2 select-none pointer-events-none">"</div>
+    <p class="font-serif text-2xl sm:text-3xl md:text-4xl text-white font-light italic leading-relaxed relative z-10 mt-4">
+      La cocina es el idioma universal de los que disfrutan vivir cada momento con intensidad y belleza.
+    </p>
+    <div class="em-line my-8 max-w-24 mx-auto"></div>
+    <div class="text-emerald text-xs tracking-[.3em] uppercase font-semibold">Chef Ejecutivo · Paseo Alma Verde</div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════ RESERVAS ═══════════════════════ -->
+<section id="reservas" class="py-28 sm:py-36 bg-charcoal relative overflow-hidden">
+
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-2xl h-px bg-gradient-to-r from-transparent via-emerald/30 to-transparent"></div>
+  <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-96 h-96 bg-emerald/5 blur-[120px] pointer-events-none"></div>
+
+  <div class="relative z-10 max-w-5xl mx-auto px-5 sm:px-8">
+
+    <!-- Banner header -->
+    <div class="text-center mb-14 reveal">
+      <div class="stag text-emerald justify-center mb-6">Reservas</div>
+      <h2 class="font-serif text-4xl sm:text-5xl md:text-6xl font-light text-white leading-tight mb-5">
+        Asegurá tu lugar en<br/>
+        <em class="text-emerald font-medium">Alma Verde</em>
+      </h2>
+      <p class="text-fog/45 text-sm font-light max-w-md mx-auto leading-relaxed">
+        Cada mesa es una experiencia cuidada al detalle. Completá los datos y nos contactamos para confirmar tu reserva sin cargo.
+      </p>
+    </div>
+
+    <!-- Form card -->
+    <div class="reveal d1 border border-white/6 bg-night/60 backdrop-blur-sm p-8 sm:p-12"
+         style="border-radius:2px; box-shadow:0 0 80px rgba(16,185,129,.06);">
+
+      <div class="grid sm:grid-cols-3 gap-5 mb-5">
+        <div class="flex flex-col gap-2">
+          <label class="text-[.6rem] tracking-[.28em] uppercase text-emerald font-semibold">Fecha</label>
+          <input type="date" class="fi px-4 py-3.5 w-full" />
+        </div>
+        <div class="flex flex-col gap-2">
+          <label class="text-[.6rem] tracking-[.28em] uppercase text-emerald font-semibold">Hora</label>
+          <select class="fi px-4 py-3.5 w-full">
+            <option value="">Seleccioná el turno</option>
+            <option>Mediodía — 12:30 hs.</option>
+            <option>Tarde — 14:30 hs.</option>
+            <option>Noche — 20:00 hs.</option>
+            <option>Noche — 21:30 hs.</option>
+            <option>Noche — 22:30 hs.</option>
+          </select>
+        </div>
+        <div class="flex flex-col gap-2">
+          <label class="text-[.6rem] tracking-[.28em] uppercase text-emerald font-semibold">Personas</label>
+          <select class="fi px-4 py-3.5 w-full">
+            <option>1 persona</option>
+            <option selected>2 personas</option>
+            <option>3 personas</option>
+            <option>4 personas</option>
+            <option>5 personas</option>
+            <option>6 personas</option>
+            <option>Grupo +6</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-5 mb-7">
+        <div class="flex flex-col gap-2">
+          <label class="text-[.6rem] tracking-[.28em] uppercase text-emerald font-semibold">Nombre completo</label>
+          <input type="text" placeholder="Tu nombre" class="fi px-4 py-3.5 w-full" />
+        </div>
+        <div class="flex flex-col gap-2">
+          <label class="text-[.6rem] tracking-[.28em] uppercase text-emerald font-semibold">Teléfono (opcional)</label>
+          <input type="tel" placeholder="+54 9 ..." class="fi px-4 py-3.5 w-full" />
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-4 items-center justify-between">
+        <p class="text-fog/30 text-xs font-light leading-relaxed max-w-xs">
+          Al confirmar, te contactaremos por WhatsApp para verificar disponibilidad. Sin costo de reserva.
+        </p>
+        <a href="https://wa.me/5491100000000?text=Hola%20Paseo%20Alma%20Verde!%20Quisiera%20hacer%20una%20reserva."
+           target="_blank"
+           class="btn-em btn-glow inline-flex items-center gap-3 px-9 py-4 flex-shrink-0">
+          <i class="fa-brands fa-whatsapp text-base"></i>
+          Confirmar Reserva
+        </a>
+      </div>
+
+    </div>
+
+    <!-- Trust badges -->
+    <div class="flex flex-wrap justify-center gap-8 mt-10 text-fog/30 text-xs reveal">
+      <div class="flex items-center gap-2"><i class="fa-solid fa-lock text-emerald/60"></i> Reserva segura</div>
+      <div class="flex items-center gap-2"><i class="fa-solid fa-rotate-left text-emerald/60"></i> Cancelación flexible</div>
+      <div class="flex items-center gap-2"><i class="fa-solid fa-headset text-emerald/60"></i> Atención inmediata</div>
+      <div class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald/60"></i> Confirmación en minutos</div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════ FOOTER ═══════════════════════ -->
+<footer id="contacto" class="bg-night border-t border-white/5 py-16 sm:py-20">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-14 pb-14 border-b border-white/5">
+
+      <!-- Brand -->
+      <div class="lg:col-span-2">
+        <div class="mb-5">
+          <div class="font-serif text-2xl font-semibold text-white tracking-wide leading-none">Paseo</div>
+          <div class="font-serif text-2xl font-light text-emerald italic tracking-widest leading-none">Alma Verde</div>
+        </div>
+        <p class="text-fog/35 text-sm leading-relaxed font-light max-w-xs mb-8">
+          Alta cocina de autor, coctelería de vanguardia y un ambiente nocturno exclusivo. Una experiencia gastronómica diseñada para los paladares más exigentes.
+        </p>
+        <!-- Social -->
+        <div class="flex gap-3">
+          <a href="#" aria-label="Instagram"
+             class="w-9 h-9 border border-white/8 hover:border-emerald/40 hover:bg-emerald/8 flex items-center justify-center text-fog/40 hover:text-emerald transition-all duration-300">
+            <i class="fa-brands fa-instagram text-sm"></i>
+          </a>
+          <a href="#" aria-label="Facebook"
+             class="w-9 h-9 border border-white/8 hover:border-emerald/40 hover:bg-emerald/8 flex items-center justify-center text-fog/40 hover:text-emerald transition-all duration-300">
+            <i class="fa-brands fa-facebook-f text-sm"></i>
+          </a>
+          <a href="https://wa.me/5491100000000" target="_blank" aria-label="WhatsApp"
+             class="w-9 h-9 border border-white/8 hover:border-emerald/40 hover:bg-emerald/8 flex items-center justify-center text-fog/40 hover:text-emerald transition-all duration-300">
+            <i class="fa-brands fa-whatsapp text-sm"></i>
+          </a>
+          <a href="#" aria-label="TikTok"
+             class="w-9 h-9 border border-white/8 hover:border-emerald/40 hover:bg-emerald/8 flex items-center justify-center text-fog/40 hover:text-emerald transition-all duration-300">
+            <i class="fa-brands fa-tiktok text-sm"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Horarios -->
+      <div>
+        <div class="text-[.58rem] tracking-[.32em] uppercase text-emerald font-semibold mb-5">Horarios</div>
+        <div class="space-y-3 text-sm">
+          <div class="flex justify-between gap-4 py-2.5 border-b border-white/5">
+            <span class="text-fog/40 font-light">Martes a Jueves</span>
+            <span class="text-fog text-xs font-medium text-right">12:00 — 00:00</span>
+          </div>
+          <div class="flex justify-between gap-4 py-2.5 border-b border-white/5">
+            <span class="text-fog/40 font-light">Viernes</span>
+            <span class="text-emerald text-xs font-medium">12:00 — 02:00</span>
+          </div>
+          <div class="flex justify-between gap-4 py-2.5 border-b border-white/5">
+            <span class="text-fog/40 font-light">Sábados</span>
+            <span class="text-emerald text-xs font-medium">12:00 — 02:00</span>
+          </div>
+          <div class="flex justify-between gap-4 py-2.5">
+            <span class="text-fog/40 font-light">Domingos</span>
+            <span class="text-fog text-xs font-medium">12:00 — 22:00</span>
+          </div>
+        </div>
+        <div class="mt-5 inline-flex items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald animate-pulse"></span>
+          <span class="text-emerald text-[.58rem] tracking-[.18em] uppercase font-semibold">Abierto ahora</span>
+        </div>
+      </div>
+
+      <!-- Contacto -->
+      <div>
+        <div class="text-[.58rem] tracking-[.32em] uppercase text-emerald font-semibold mb-5">Contacto</div>
+        <div class="space-y-4">
+          <div class="flex items-start gap-3">
+            <i class="fa-solid fa-location-dot text-emerald text-sm mt-0.5 flex-shrink-0"></i>
+            <span class="text-fog/45 text-sm font-light leading-relaxed">Paseo Central 1200,<br/>Ciudad, Argentina</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <i class="fa-solid fa-phone text-emerald text-sm flex-shrink-0"></i>
+            <a href="tel:+5491100000000" class="text-fog/45 text-sm font-light hover:text-emerald transition-colors">+54 9 11 0000-0000</a>
+          </div>
+          <div class="flex items-center gap-3">
+            <i class="fa-solid fa-envelope text-emerald text-sm flex-shrink-0"></i>
+            <a href="mailto:hola@paseoa​lmaverde.com" class="text-fog/45 text-sm font-light hover:text-emerald transition-colors">hola@paseoalmaverde.com</a>
+          </div>
+          <div class="flex items-center gap-3">
+            <i class="fa-brands fa-whatsapp text-emerald text-sm flex-shrink-0"></i>
+            <a href="https://wa.me/5491100000000" target="_blank" class="text-fog/45 text-sm font-light hover:text-emerald transition-colors">Escribinos al WhatsApp</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom -->
+    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div class="text-fog/20 text-xs tracking-wide">
+        © 2025 Paseo Alma Verde · Todos los derechos reservados
+      </div>
+      <div class="flex items-center gap-2 text-emerald/35 text-[.62rem] tracking-[.1em]">
+        Desplegado en la nube por
+        <span class="text-emerald font-semibold">Estudio Digital</span>
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+
+<!-- ═══════════════════════ FLOATING WA ═══════════════════════ -->
+<a href="https://wa.me/5491100000000?text=Hola%20Paseo%20Alma%20Verde!%20Quisiera%20hacer%20una%20reserva."
+   target="_blank" aria-label="WhatsApp"
+   class="fixed bottom-6 right-6 z-50 w-14 h-14 bg-emerald hover:bg-em-d flex items-center justify-center shadow-2xl transition-all duration-300 hover:scale-110"
+   style="border-radius:50%; box-shadow:0 8px 32px rgba(16,185,129,.45);">
+  <i class="fa-brands fa-whatsapp text-night text-2xl font-bold"></i>
+</a>
+
+
+<!-- ═══════════════════════ JS ═══════════════════════ -->
+<script>
+  // Burger toggle
+  const burger = document.getElementById('burger');
+  const mobMenu = document.getElementById('mob-menu');
+  burger.addEventListener('click', () => {
+    mobMenu.classList.toggle('open');
+    burger.classList.toggle('open');
+  });
+  mobMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      mobMenu.classList.remove('open');
+      burger.classList.remove('open');
+    });
+  });
+
+  // Navbar style on scroll
+  const navBg = document.getElementById('nav-bg');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+      navBg.style.background = 'rgba(10,10,12,0.92)';
+      navBg.style.backdropFilter = 'blur(16px)';
+      navBg.style.borderBottom = '1px solid rgba(16,185,129,0.1)';
+    } else {
+      navBg.style.background = 'transparent';
+      navBg.style.backdropFilter = 'none';
+      navBg.style.borderBottom = '1px solid transparent';
+    }
+  }, { passive: true });
+
+  // Scroll reveal
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('on'); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+
+</body>
+</html>
